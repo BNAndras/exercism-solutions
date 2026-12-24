@@ -1,0 +1,168 @@
+# Help
+
+## Running the tests
+
+The Arturo track uses the [Unitt 4.0.0 unit-testing package][unitt] for all exercise tests.
+This package provides a testing framework supporting both modern RSpec-inspired syntax and legacy XUnit-inspired syntax.
+Running `arturo tester.art` or `exercism test` from within your local exercise folder should install the package from the Internet on first run.
+Alternatively, you can install Unitt by running `arturo --package install unitt 4.0.0`.
+Only the first test will be run and reported back to you.
+Once that test passes, unskip the next one and run the tests again until each test passes.
+For both the RSpec and XUnit setups, that's as simple as removing `.skip` from `it.skip` or `test.skip` respectively.
+Once all tests pass, submit your solution, but be aware that the test runner runs all tests, even the skipped ones.
+
+## Getting Started
+
+Your downloaded exercise folder will have some files, but these are the three essential ones.
+
+```
+leap/
+├── src/leap.art         # Your solution file
+├── tests/test-leap.art  # Test cases for the exercise
+└── tester.art           # Test runner entry point
+```
+
+Running `arturo tester.art` will set up Unitt and then run the tests inside `tests/test-leap.art`.
+The tests will import `src/leap.art` which contains your solution and then make a series of assertions about what your solution should return for specific inputs.
+
+
+## Solution File
+
+```arturo
+isLeap?: function [year][
+    panic "please implement the isLeap? function"
+]
+```
+
+When starting an exercise, your solution file comes with a template containing the basic structure of what's expected.
+In this example from `Leap`, the file contains a barebones definition of the expected `isLeap?` function and notably a `panic` that stops test execution.
+Remove the `panic` line and then begin coding your implementation for `isLeap?`.
+
+
+## RSpec Test Structure
+
+```arturo
+import.version:4.0.0 {unitt}!
+import {src/leap}!
+
+describe "Leap" [
+    it "a year not divisible by 4 is a common year" [
+        expects.be:'false? @[isLeap? 2015]
+    ]
+
+    it.skip "a year divisible by 4 and not divisible by 100 is a leap year" [
+        expects.be:'true? @[isLeap? 1996]
+    ]
+]
+```
+
+* `describe` defines a block of test cases validating something in common. These can be nested.
+* `it` and `it.skip` both define a single test case which is either run or skipped respectively.
+* `expects` introduces the assertion that is at the heart of a test case. `expects.be` takes a predicate function which is used to make the assertion.
+
+In `expects.be:'false? @[isLeap? 2015]`, the test suite is making an assertion that the function `isLeap?` should return `false` for the year 2015.
+Another way to write that is `expects.be:'equal? @[false isLeapYear? 2015]` where we're asserting the returned vaue of `isLeapYear? 2015` is equal to `false`.
+This longer form comparing two values is the most common type of assertion on the Arturo track.
+The expected value will always come first in the block before the result value.
+
+## XUnit Test Structure
+
+```arturo
+suite "Leap" [
+    test "a year not divisible by 4 is a common year" [
+        result: isLeap? 2015
+        assert -> false = result
+    ]
+
+    test.skip "a year divisible by 4 and not divisible by 100 is a leap year" [
+        result: isLeap? 1996
+        assert -> true = result
+    ]
+]
+```
+
+The XUnit-like API introduced in v1 of Unitt is supported for backwards compatibility and is broadly equivalent to the modern RSpec-like API except for its less flexible assertions.
+
+* `suite` defines a block of test cases validating something in common. These can be nested.
+* `test` and `test.skip` both define a single test case which is either run or skipped respectively.
+* `assert` introduces the assertion that is at the heart of a test case. The expression on the right side of the following `->` must be true.
+
+With XUnit tests, typically variables representing the result and optionally the expected value are created before the `assert` line.
+
+## Test Output
+
+Whether you're using the RSpec or XUnit API, the test output will be broadly similar.
+Unitt reports a status for each test and counts tests and assertions separately.
+With our starting `panic` in place, Unitt reports the first test as an error and shows that panic message.
+
+```text
+tests/test-leap.art
+  Leap
+    ERROR   a year not divisible by 4 is a common year
+      please implement the isLeap? function
+    SKIP    a year divisible by 4 and not divisible by 100 is a leap year
+
+2 tests       0 passed · 0 failed · 1 error · 1 skipped · 0 pending
+0 assertions  0 passed · 0 failed
+```
+
+If you replace the `panic` with `false`, the first test will pass but the second test is still skipped for now:
+
+```text
+tests/test-leap.art
+  Leap
+    PASS    a year not divisible by 4 is a common year
+    SKIP    a year divisible by 4 and not divisible by 100 is a leap year
+
+2 tests       1 passed · 0 failed · 0 error · 1 skipped · 0 pending
+1 assertions  1 passed · 0 failed
+```
+
+Unskipping the second test will result in a failed test at the moment:
+
+```text
+tests/test-leap.art
+  Leap
+    PASS    a year not divisible by 4 is a common year
+    FAIL    a year divisible by 4 and not divisible by 100 is a leap year
+      true? false
+
+2 tests       1 passed · 1 failed · 0 error · 0 skipped · 0 pending
+2 assertions  1 passed · 1 failed
+```
+
+Once all tests are unskipped and pass, you're finished with the exercise and can submit the solution.
+Please note that the test runner will run all tests whether they're skipped or not localy.
+
+[unitt]: https://unitt.pkgr.art/
+
+## Submitting your solution
+
+You can submit your solution using the `exercism submit src/split-second-stopwatch.art` command.
+This command will upload your solution to the Exercism website and print the solution page's URL.
+
+It's possible to submit an incomplete solution which allows you to:
+
+- See how others have completed the exercise
+- Request help from a mentor
+
+## Need to get help?
+
+If you'd like help solving the exercise, check the following pages:
+
+- The [Arturo track's documentation](https://exercism.org/docs/tracks/arturo)
+- The [Arturo track's programming category on the forum](https://exercism.org/forum/search?q=track:arturo)
+- [Exercism's programming category on the forum](https://exercism.org/forum/programming)
+- The [Frequently Asked Questions](https://exercism.org/docs/using/faqs)
+
+Should those resources not suffice, you could submit your (incomplete) solution to request mentoring.
+
+Here are some resources for getting help if you run into trouble
+
+* [Official Documentation][official-docs] covers syntax, language features, and the standard library modules.
+* [Arturo Discord][discord] is Arturo's official Discord server.
+* [Rosetta Code][rosetta-code] has over 770+ Arturo code examples for many different tasks.
+
+[official-docs]: https://arturo-lang.io/documentation
+[discord]: https://discord.gg/YdVK2CB
+[rosetta-code]: https://rosettacode.org/wiki/Category:Arturo
