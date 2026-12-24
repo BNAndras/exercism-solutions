@@ -17,3 +17,4 @@ function! ToRna(strand) abort
 
   return join(l:rna, '')
 endfunction
+
