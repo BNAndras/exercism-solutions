@@ -1,0 +1,22 @@
+(import (rnrs))
+
+(define (remaining-time layers minutes-since-starting)
+  (let ((preparation-time (* 2 layers))
+        (total-oven-time 40))
+    (- (+ preparation-time total-oven-time) minutes-since-starting)))
+
+(define (leftover-sauce layers)
+  (let* ((sauce-needed (* 150 layers))
+         (sauce-in-jar 400))
+    (modulo (- sauce-needed) sauce-in-jar)))
+
+(define (shopping-cost layers)
+  (define (quantity target size)
+    (ceiling (/ target size)))
+  (let* ((noodles-needed (* 3 layers))
+         (sauce-needed (* 150 layers))
+         (noodle-packs (quantity noodles-needed 12))
+         (sauce-jars (quantity sauce-needed 400))
+         (noodle-cost (* noodle-packs 250))
+         (sauce-cost (* sauce-jars 300)))
+    (+ noodle-cost sauce-cost)))
