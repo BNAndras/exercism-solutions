@@ -34,3 +34,4 @@ class RelativeDistance:
                     queue.append((neighbor, degree + 1))
         
         raise ValueError("No connection between person A and person B.")
+
